@@ -1,9 +1,15 @@
-FROM openjdk:17
+# Build-Stage: baut das Jar mit Maven, damit kein lokales JDK nötig ist
+FROM maven:3.9-eclipse-temurin-17 AS build
+WORKDIR /build
+COPY pom.xml .
+RUN mvn -q -B dependency:go-offline
+COPY src ./src
+RUN mvn -q -B -DskipTests package
 
+# Runtime-Stage: schlankes JRE-Image
+FROM eclipse-temurin:17-jre
 WORKDIR /app
-
-COPY ./target/*.jar ./spring-boot-HowTo-0.0.1-SNAPSHOT.jar
-
+COPY --from=build /build/target/*.jar app.jar
 EXPOSE 8080
-
-ENTRYPOINT java -jar spring-boot-HowTo-0.0.1-SNAPSHOT.jar
+# Zugangsdaten per Umgebungsvariablen übergeben, z. B.: docker run --env-file .env -p 8080:8080 howto
+ENTRYPOINT ["java", "-jar", "app.jar"]
