@@ -3,7 +3,7 @@ package com.HowTo.spring_boot_HowTo.OnInformChannelEvent.listener;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationListener;
 import org.springframework.mail.SimpleMailMessage;
-import org.springframework.mail.javamail.JavaMailSender;
+import com.HowTo.spring_boot_HowTo.mail.MailDispatcher;
 import org.springframework.stereotype.Component;
 
 import com.HowTo.spring_boot_HowTo.OnInformChannelEvent.OnInformChannelEvent;
@@ -14,10 +14,8 @@ import com.HowTo.spring_boot_HowTo.service.UserServiceI;
 public class InformChannelListener implements ApplicationListener<OnInformChannelEvent> {
     @Autowired
     private UserServiceI service;
-
-
     @Autowired
-    private JavaMailSender mailSender;
+    private MailDispatcher mailDispatcher;
 
 
     // API
@@ -38,6 +36,6 @@ public class InformChannelListener implements ApplicationListener<OnInformChanne
         email.setTo(recipientAddress);
         email.setSubject(subject);
         email.setText("Congrats! Your Channel got a new subscriber: "+ event.getUsername());
-        mailSender.send(email);
+        mailDispatcher.send(email);
     }
 }

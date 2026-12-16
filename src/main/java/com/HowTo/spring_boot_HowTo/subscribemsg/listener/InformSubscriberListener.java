@@ -3,7 +3,7 @@ package com.HowTo.spring_boot_HowTo.subscribemsg.listener;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationListener;
 import org.springframework.mail.SimpleMailMessage;
-import org.springframework.mail.javamail.JavaMailSender;
+import com.HowTo.spring_boot_HowTo.mail.MailDispatcher;
 import org.springframework.stereotype.Component;
 
 import com.HowTo.spring_boot_HowTo.model.User;
@@ -14,10 +14,8 @@ import com.HowTo.spring_boot_HowTo.subscribemsg.OnInformSubscriberEvent;
 public class InformSubscriberListener implements ApplicationListener<OnInformSubscriberEvent> {
     @Autowired
     private UserServiceI service;
-
-
     @Autowired
-    private JavaMailSender mailSender;
+    private MailDispatcher mailDispatcher;
 
 
     // API
@@ -38,6 +36,6 @@ public class InformSubscriberListener implements ApplicationListener<OnInformSub
         email.setTo(recipientAddress);
         email.setSubject(subject);
         email.setText("New tutorial from: "+ event.getChannelname() + "-" + event.getTutorialtitle());
-        mailSender.send(email);
+        mailDispatcher.send(email);
     }
 }
