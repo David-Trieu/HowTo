@@ -27,7 +27,16 @@ Rund 80 Commits: Tutorial- und Kategorieseiten, Bewertungen, Verlauf und „Spä
 mvn spring-boot:run
 ```
 
-Danach läuft die App unter http://localhost:8080 mit einer In-Memory-Datenbank und Beispieldaten. Alternativ als Docker-Image: `mvn package` und `docker build -t howto .`.
+Danach läuft die App unter http://localhost:8080 mit einer In-Memory-Datenbank und Beispieldaten. Zugangsdaten sind nicht nötig: Mails erscheinen im Log (den Registrierungslink von dort kopieren), hochgeladene Videos landen in `./uploads`. Die Demo-Passwörter der Beispielnutzer stehen als Kommentar in `src/main/resources/data.sql`.
+
+Optional lassen sich Mailversand, Cloudinary und der Login mit Google oder GitHub zuschalten: `.env.example` nach `.env` kopieren und ausfüllen.
+
+Mit Docker (ohne lokales JDK):
+
+```bash
+docker build -t howto .
+docker run --env-file .env -p 8080:8080 howto
+```
 
 ## Team
 
