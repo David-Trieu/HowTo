@@ -8,7 +8,7 @@ import org.springframework.context.ApplicationListener;
 import org.springframework.context.MessageSource;
 import org.springframework.stereotype.Component;
 import org.springframework.mail.SimpleMailMessage;
-import org.springframework.mail.javamail.JavaMailSender;
+import com.HowTo.spring_boot_HowTo.mail.MailDispatcher;
 
 
 import com.HowTo.spring_boot_HowTo.model.User;
@@ -22,9 +22,8 @@ public class RegistrationListener implements ApplicationListener<OnRegistrationC
 
     @Autowired
     private MessageSource messages;
-
     @Autowired
-    private JavaMailSender mailSender;
+    private MailDispatcher mailDispatcher;
 
 
     // API
@@ -50,6 +49,6 @@ public class RegistrationListener implements ApplicationListener<OnRegistrationC
         email.setTo(recipientAddress);
         email.setSubject(subject);
         email.setText(message + "\r\n" + confirmationUrl);
-        mailSender.send(email);
+        mailDispatcher.send(email);
     }
 }

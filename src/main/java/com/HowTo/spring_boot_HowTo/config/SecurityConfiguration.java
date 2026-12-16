@@ -84,6 +84,7 @@ public class SecurityConfiguration {
 			.requestMatchers("/api/**").permitAll()
 			.requestMatchers("/api/workshops/**").permitAll()
 			.requestMatchers("/webjars/**").permitAll()
+			.requestMatchers("/uploads/**").permitAll()
 			.requestMatchers("/h2-console/**").permitAll()
 			.requestMatchers("/register").permitAll()
 			.requestMatchers("/registrationConfirm").permitAll()
